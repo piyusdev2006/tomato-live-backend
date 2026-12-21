@@ -1,0 +1,37 @@
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DB_PATH: /app/data/tomato-live.db
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-32chars}
+      PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:-whsec_aiopen_r2_test}
+      ENABLE_EVAL_HOOKS: ${ENABLE_EVAL_HOOKS:-true}
+    volumes:
+      - tomato_data:/app/data
+    restart: unless-stopped
+
+  # Reference multi-instance scale dependencies (for horizontal deployment evolution)
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    profiles: ["scale"]
+    restart: unless-stopped
+
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    environment:
+      POSTGRES_DB: tomato_live
+      POSTGRES_USER: tomato
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tomato_dev_pass}
+    ports:
+      - "5432:5432"
+    profiles: ["scale"]
+    restart: unless-stopped
+
+volumes:
+  tomato_data:
