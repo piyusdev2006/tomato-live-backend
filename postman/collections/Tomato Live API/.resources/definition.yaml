@@ -1,0 +1,19 @@
+$kind: collection
+description: Order dispatch and live tracking backend (Fastify). Run the Setup folder first; it seeds a customer, restaurant and riders and stores their tokens in collection variables. The SSE tracking endpoint lives in the separate "Tomato Live Streaming" collection.
+variables:
+  base_url: http://localhost:3000
+  customer_token: ""
+  restaurant_token: ""
+  rider_token: ""
+  auth_token: ""
+  customer_id: ""
+  restaurant_id: ""
+  rider_id: ""
+  order_id: ""
+  offer_id: ""
+  webhook_secret: change-me
+  auth_email: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer_token}}"

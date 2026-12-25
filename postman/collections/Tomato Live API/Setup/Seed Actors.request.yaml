@@ -1,0 +1,33 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/api/eval/actors'
+order: 1000
+headers:
+  Content-Type: application/json
+auth:
+  type: noauth
+body:
+  type: json
+  content: |-
+    {
+      "riders": 1,
+      "restaurants": 1,
+      "customers": 1,
+      "near": { "lat": 12.9716, "lng": 77.5946 },
+      "rider_capacity": 2
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Seeded (201)', () => pm.response.to.have.status(201));
+      if (pm.response.code === 201) {
+        const j = pm.response.json();
+        const v = pm.collectionVariables;
+        v.set('rider_id', j.riders[0].id);
+        v.set('rider_token', j.riders[0].token);
+        v.set('restaurant_id', j.restaurants[0].id);
+        v.set('restaurant_token', j.restaurants[0].token);
+        v.set('customer_id', j.customers[0].id);
+        v.set('customer_token', j.customers[0].token);
+      }

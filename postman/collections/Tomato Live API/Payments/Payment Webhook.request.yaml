@@ -1,0 +1,25 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/api/payments/webhook'
+order: 1000
+headers:
+  Content-Type: application/json
+  X-Signature: '{{signature}}'
+auth:
+  type: noauth
+body:
+  type: json
+  content: |-
+    {
+      "event": "payment.succeeded",
+      "order_id": "{{order_id}}"
+    }
+scripts:
+  - type: beforeRequest
+    language: text/javascript
+    code: |-
+      // X-Signature: t=<unix>,v1=<HMAC-SHA256(secret, "<t>.<raw body>")>
+      const t = Math.floor(Date.now() / 1000);
+      const raw = pm.request.body.toString();
+      const sig = CryptoJS.HmacSHA256(`${t}.${raw}`, pm.collectionVariables.get('webhook_secret')).toString(CryptoJS.enc.Hex);
+      pm.variables.set('signature', `t=${t},v1=${sig}`);

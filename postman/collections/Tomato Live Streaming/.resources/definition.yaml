@@ -1,0 +1,14 @@
+$kind: collection
+name: Tomato Live Streaming
+description: Long-lived SSE endpoints, kept out of the main collection so collection runs do not hang. Run Seed Actors and Create Order in the main collection first, then copy order_id and customer_token here.
+variables:
+  - key: base_url
+    value: 'http://localhost:3000'
+  - key: customer_token
+    value: ''
+  - key: order_id
+    value: ''
+auth:
+  type: bearer
+  credentials:
+    token: '{{customer_token}}'

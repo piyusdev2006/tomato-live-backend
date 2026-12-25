@@ -1,0 +1,9 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/api/riders/:id/offers/:offerId/accept'
+order: 3000
+pathVariables:
+  - key: id
+    value: '{{rider_id}}'
+  - key: offerId
+    value: '{{offer_id}}'

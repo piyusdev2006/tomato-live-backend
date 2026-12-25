@@ -1,0 +1,7 @@
+$kind: collection
+name: Riders
+order: 4000
+auth:
+  type: bearer
+  credentials:
+    token: '{{rider_token}}'

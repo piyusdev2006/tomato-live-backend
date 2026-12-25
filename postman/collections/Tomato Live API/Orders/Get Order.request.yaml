@@ -1,0 +1,7 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/api/orders/:id'
+order: 2000
+pathVariables:
+  - key: id
+    value: '{{order_id}}'

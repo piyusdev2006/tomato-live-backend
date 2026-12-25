@@ -1,0 +1,27 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/api/auth/register'
+order: 1000
+headers:
+  Content-Type: application/json
+auth:
+  type: noauth
+body:
+  type: json
+  content: |-
+    {
+      "name": "Test Customer",
+      "email": "customer-{{$timestamp}}@example.com",
+      "password": "secret123",
+      "role": "customer"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Registered (201)', () => pm.response.to.have.status(201));
+      if (pm.response.code === 201) {
+        const j = pm.response.json();
+        pm.collectionVariables.set('auth_token', j.token);
+        pm.collectionVariables.set('auth_email', j.user.email);
+      }

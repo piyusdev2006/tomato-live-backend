@@ -1,0 +1,14 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/api/riders/:id/offers'
+order: 2000
+pathVariables:
+  - key: id
+    value: '{{rider_id}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status 200', () => pm.response.to.have.status(200));
+      const offers = pm.response.json().offers || [];
+      if (offers.length) pm.collectionVariables.set('offer_id', offers[0].offer_id);

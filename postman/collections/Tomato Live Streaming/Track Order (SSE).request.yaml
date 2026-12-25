@@ -1,0 +1,8 @@
+$kind: http-request
+name: 'Track Order (SSE)'
+method: GET
+url: '{{base_url}}/api/orders/:id/track'
+order: 1000
+pathVariables:
+  - key: id
+    value: '{{order_id}}'

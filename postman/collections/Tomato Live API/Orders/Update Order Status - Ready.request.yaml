@@ -1,0 +1,20 @@
+$kind: http-request
+name: 'Update Order Status - Ready'
+method: POST
+url: '{{base_url}}/api/orders/:id/status'
+order: 4000
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: '{{order_id}}'
+auth:
+  type: bearer
+  credentials:
+    token: '{{restaurant_token}}'
+body:
+  type: json
+  content: |-
+    {
+      "status": "READY"
+    }

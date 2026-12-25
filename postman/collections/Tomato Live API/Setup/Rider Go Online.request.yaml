@@ -1,0 +1,27 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/api/riders/:id/location'
+order: 2000
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: '{{rider_id}}'
+auth:
+  type: bearer
+  credentials:
+    token: '{{rider_token}}'
+body:
+  type: json
+  content: |-
+    {
+      "lat": 12.9716,
+      "lng": 77.5946,
+      "heading": 90,
+      "speed_kmh": 25
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Ping accepted (200)', () => pm.response.to.have.status(200));
