@@ -10,3 +10,9 @@ coverage/
 *.log
 .DS_Store
 Thumbs.db
+
+# Personal / interview / local tool files
+PROJECT_STATUS.md
+WALKTHROUGH_GUIDE.md
+POSTMAN_TESTING_GUIDE.md
+.postman/
