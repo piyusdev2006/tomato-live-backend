@@ -1,0 +1,6 @@
+name: Tomato Live Production
+values:
+  - key: base_url
+    value: 'https://tomato-live-backend-ey3e.onrender.com'
+  - key: webhook_secret
+    value: 'whsec_aiopen_r2_test'

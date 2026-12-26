@@ -11,8 +11,12 @@ body:
   type: json
   content: |-
     {
-      "event": "payment.succeeded",
-      "order_id": "{{order_id}}"
+      "id": "evt_{{$guid}}",
+      "type": "payment.succeeded",
+      "data": {
+        "order_id": "{{order_id}}",
+        "amount": 500
+      }
     }
 scripts:
   - type: beforeRequest
